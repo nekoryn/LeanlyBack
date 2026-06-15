@@ -55,7 +55,7 @@ export const recepiesGet = async () => {
             `SELECT 
                 r.*, 
                 u.nickname, 
-                u.user_avatar 
+                u.user_avatar
             FROM recepies r
             LEFT JOIN users u ON r.user_id = u.uid;`
         )
@@ -79,8 +79,14 @@ export const recepiesGet = async () => {
 export const recepiesDelete = async (userId, rid) => {
     try {
         const [check] = await db.promise().query(
-            `SELECT recepie_image, user_id FROM recepies WHERE rid = ?`,
-            [rid]
+            `SELECT 
+                r.recepie_image, 
+                r.user_id AS author_id,
+                u.role AS user_role
+            FROM recepies r
+            LEFT JOIN users u ON u.uid = ?
+            WHERE r.rid = ?`,
+            [userId, rid]
         );
 
         if (!check || check.length === 0) {
@@ -89,8 +95,12 @@ export const recepiesDelete = async (userId, rid) => {
 
         const recepie_image = check[0].recepie_image ? check[0].recepie_image.trim() : '';    
         const author_id = check[0].user_id;
+        const role = check[0].user_role;
 
-        if (Number(userId) !== Number(author_id)) {
+        const isAuthor = Number(userId) === Number(author_id);
+        const isAdmin = role === 'admin';
+
+        if (!isAuthor && !isAdmin) {
             throw new Error('У вас нет прав на удаление этого рецепта');
         }
 

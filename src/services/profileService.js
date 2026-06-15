@@ -12,7 +12,7 @@ export const profileData = async (data) => {
         const userId = data.userId 
         console.log("USER ID:", userId)
         const [pData] = await db.promise().query(
-            `SELECT uid, nickname, email, userWeight, userHeight, userAge, gender, activity, goal, goalWeight, userStartWeight, user_avatar, avg_steps FROM users WHERE uid = ?`,
+            `SELECT uid, nickname, email, userWeight, userHeight, userAge, gender, activity, goal, goalWeight, userStartWeight, user_avatar, avg_steps, role FROM users WHERE uid = ?`,
             [userId]
         )
 
@@ -23,7 +23,6 @@ export const profileData = async (data) => {
         if (pData[0].user_avatar === null || pData[0].user_avatar === '') {
             pData[0].user_avatar = 'default_avatar.webp'
         }
-
         return pData[0]
     } catch (err) {
         console.log("ERROR:", err)
