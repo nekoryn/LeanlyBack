@@ -48,7 +48,7 @@ export const recepiesGetControll = async (req, res) => {
 
 export const recepiesDeleteControll = async (req, res) => {
     try {
-        const result = recepiesDelete(req.user.userId, req.params.rid)
+        const result = await recepiesDelete(req.user.userId, req.params.rid)
 
         return res.status(200).json({
             message: 'Успех! Рецепт удален!'
