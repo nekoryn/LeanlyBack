@@ -9,6 +9,7 @@ import mealsRoutes from './src/routes/mealsRoutes.js'
 import dailyStatsRoutes from './src/routes/dailyStatsRoutes.js'
 import profileSettingsRoutes from './src/routes/profileSettingsRoutes.js'
 import recepiesRoutes from './src/routes/recepiesRoutes.js'
+import userProfileRoutes from './src/routes/userProfileRoutes.js'
 import path from 'path'
 import { fileURLToPath } from 'url'
 
@@ -47,6 +48,7 @@ app.use('/api/meals', mealsRoutes)
 app.use('/api/daily-stats', dailyStatsRoutes)
 app.use('/api/profile-settings', profileSettingsRoutes)
 app.use('/api/recepies', recepiesRoutes)
+app.use('/api/user-profile', userProfileRoutes)
 
 app.use(express.static(path.join(__dirname, 'src', 'public')));
 

@@ -38,7 +38,10 @@ export const authUser = async (data) => {
                 expiresIn: "7d"
             }
         )
-        return token
+        return {
+            token: token,
+            uid: user[0].uid
+        }
     } catch (err) {
         console.log("ERROR:", err)
         if (err instanceof appErr) {

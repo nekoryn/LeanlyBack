@@ -5,10 +5,10 @@ export const authControll = async (req, res) => {
     try {
         const authValided = authSchema.parse(req.body)
 
-        const token = await authUser(authValided)
+        const result = await authUser(authValided)
 
         return res.status(200).json({
-            token
+            result
         }) 
     } catch (err){
         if (err.name === 'ZodError') {
