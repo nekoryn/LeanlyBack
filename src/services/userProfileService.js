@@ -4,10 +4,12 @@ import { appErr } from "../validation/appErr.js";
 export const getUserProfile = async (uid) => {
     try {
         const res = await db.promise().query(
-            `SELECT nickname, userWeight, userHeight, userAge, gender, activity, goal, goalWeight, user_avatar FROM users
+            `SELECT nickname, userAge, gender, activity, goal, user_avatar FROM users
             WHERE uid = ?`,
             [uid]
         )
+
+        console.log(res)
 
         if (res.length === 0) {
             throw new appErr('Пользователь не найден!', 404)
